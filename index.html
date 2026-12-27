@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f1">
-<title>Pequeños Craques | 300 fichas para aprender jugando</title>
+<title>Pequeños Craques | 250 dibujos para aprender jugando</title>
 <style>
 :root{--ink:#26354b;--muted:#778397;--coral:#ff765f;--gold:#ffc95a;--mint:#bce8d5;--blue:#b9def4;--paper:#fff;--bg:#fff9f2;--line:#eee5da;--navy:#24466e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
@@ -42,20 +42,20 @@ footer{text-align:center;color:#9aa3ae;font-size:11px;padding:0 20px 30px}
 </style>
 </head>
 <body>
-<header class="no-print"><div class="brand">✦ PEQUEÑOS <span>CRAQUES</span></div><div class="headnote">300 fichas para aprender jugando</div></header>
+<header class="no-print"><div class="brand">✦ PEQUEÑOS <span>CRAQUES</span></div><div class="headnote">250 dibujos para aprender jugando</div></header>
 <section class="hero no-print">
- <div><span class="pill">✿ Explora · juega · descubre</span><h1>Un mundo de ideas<br><em>para pequeñas mentes</em></h1><p>Una colección de fichas educativas ilustradas para jugar, pensar, crear y aprender en casa. Elige una actividad, ábrela y prepárala para imprimir.</p></div>
+ <div><span class="pill">✿ Explora · juega · descubre</span><h1>Un mundo de ideas<br><em>para pequeñas mentes</em></h1><p>250 dibujos infantiles diferentes, con líneas negras y fondo blanco. Elige tu favorito, descárgalo e imprímelo en formato A4.</p></div>
  <div class="heroart"><svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg"><path d="M0 196Q120 150 250 190T500 180V240H0Z" fill="#a9dfbd"/><circle cx="250" cy="105" r="80" fill="#ffe18a"/><g transform="translate(80 65)"><circle cx="50" cy="40" r="31" fill="#d89a72"/><path d="M19 38Q17 2 53 3q32 2 29 34L65 24 30 40" fill="#704b37"/><path d="M15 137q0-55 35-55t35 55" fill="#ff826a"/><circle cx="40" cy="43" r="3"/><circle cx="61" cy="43" r="3"/><path d="M43 58q8 7 16 0" stroke="#704b37" stroke-width="3" fill="none"/></g><g transform="translate(315 65)"><circle cx="50" cy="40" r="31" fill="#efbd91"/><path d="M19 35Q20 2 53 3q33 2 29 35L64 24 29 40" fill="#79553b"/><path d="M15 137q0-55 35-55t35 55" fill="#79b9e9"/><circle cx="40" cy="43" r="3"/><circle cx="61" cy="43" r="3"/><path d="M43 58q8 7 16 0" stroke="#704b37" stroke-width="3" fill="none"/></g><circle cx="250" cy="126" r="34" fill="white" stroke="#29445e" stroke-width="4"/><path d="M250 105l-15 11 6 18h18l6-18z" fill="#29445e"/></svg></div>
 </section>
-<div class="stats no-print"><div class="stat"><b>300</b> fichas ilustradas</div><div class="stat"><b>6</b> mundos temáticos</div><div class="stat"><b>3–6</b> años</div><div class="stat"><b>A4</b> listas para imprimir</div></div>
+<div class="stats no-print"><div class="stat"><b>250</b> dibujos para colorear</div><div class="stat"><b>6</b> mundos temáticos</div><div class="stat"><b>3–6</b> años</div><div class="stat"><b>A4</b> listas para imprimir</div></div>
 <main class="no-print">
-<aside><h2>Encuentra una ficha</h2><p class="sub">Filtra la colección y descubre una nueva actividad.</p>
+<aside><h2>Encuentra una ficha</h2><p class="sub">Busca dibujos por categoría y elige cuál quieres imprimir.</p>
  <div class="field"><label for="search">BUSCAR ACTIVIDAD</label><input id="search" type="search" placeholder="Ej. laberinto, contar, letras..."></div>
  <div class="field"><label>TEMA</label><div class="chips" id="themeFilters"></div></div>
  <div class="field"><label>EDAD</label><select id="ageFilter"><option value="all">Todas las edades</option><option value="3-4">3–4 años</option><option value="5-6">5–6 años</option></select></div>
  <div class="field"><label>TIPO DE ACTIVIDAD</label><select id="typeFilter"><option value="all">Todos los tipos</option><option value="count">Contar y números</option><option value="trace">Trazos y letras</option><option value="maze">Laberintos</option><option value="match">Relacionar</option><option value="pattern">Patrones</option><option value="color">Colorear</option><option value="observe">Observar</option><option value="logic">Pensar y resolver</option></select></div>
 </aside>
-<section class="catalog"><div class="cataloghead"><h2>Biblioteca de actividades</h2><span class="count" id="resultCount">300 FICHAS</span></div>
+<section class="catalog"><div class="cataloghead"><h2>Biblioteca de dibujos</h2><span class="count" id="resultCount">250 DIBUJOS</span></div>
  <div class="toolbar"><input id="quickSearch" type="search" placeholder="🔎  Busca por nombre o palabra clave"><select id="sort"><option value="default">Orden recomendado</option><option value="az">Nombre: A–Z</option><option value="age">Primero 3–4 años</option></select></div>
  <div class="grid" id="grid"></div><div class="empty" id="empty"><b>No encontramos fichas</b>Prueba con otro tema o palabra.</div>
  <div class="pager"><button id="prev">← Anterior</button><span class="pageinfo" id="pageInfo">Página 1 de 20</span><button id="next">Siguiente →</button></div>
@@ -65,88 +65,138 @@ footer{text-align:center;color:#9aa3ae;font-size:11px;padding:0 20px 30px}
 <div id="printRoot" style="display:none"></div>
 <script>
 const themes=[
- {id:'futbol',name:'Fútbol',emoji:'⚽',color:'#e9f4ff',accent:'#2777bf',things:['balones','camisetas','trofeos','botas','porterías']},
- {id:'animales',name:'Animales',emoji:'🦁',color:'#fff1e2',accent:'#d58b43',things:['leones','conejos','tortugas','mariposas','elefantes']},
- {id:'dinos',name:'Dinosaurios',emoji:'🦕',color:'#eaf6e8',accent:'#4b9a68',things:['dinosaurios','huellas','huevos','hojas','volcanes']},
- {id:'espacio',name:'Espacio',emoji:'🚀',color:'#f0edff',accent:'#7864c6',things:['cohetes','estrellas','planetas','astronautas','satélites']},
- {id:'oceano',name:'Océano',emoji:'🐠',color:'#e8f7ff',accent:'#2796b7',things:['peces','conchas','pulpos','estrellas de mar','tortugas marinas']},
- {id:'granja',name:'Granja',emoji:'🐮',color:'#fff5dc',accent:'#c18a3c',things:['vacas','pollitos','cerditos','zanahorias','manzanas']}
+ {id:'animales',name:'Animales',emoji:'🐾',color:'#fff1e2',accent:'#d58b43',things:[]},
+ {id:'mar',name:'Mundo marino',emoji:'🐠',color:'#e8f7ff',accent:'#2796b7',things:[]},
+ {id:'vehiculos',name:'Vehículos',emoji:'🚗',color:'#e9f4ff',accent:'#2777bf',things:[]},
+ {id:'naturaleza',name:'Naturaleza',emoji:'🌳',color:'#eaf6e8',accent:'#4b9a68',things:[]},
+ {id:'fantasia',name:'Fantasía y objetos',emoji:'⭐',color:'#f0edff',accent:'#7864c6',things:[]}
 ];
-const kinds=[
- {id:'count',name:'Contar y números',titles:['Cuenta los elementos','¿Cuántos hay?','Cuenta y escribe','El número escondido','Un grupo más']},
- {id:'trace',name:'Trazos y letras',titles:['Sigue el camino','Repasa las letras','Pequeños trazos','Une los puntos','Mi primera letra']},
- {id:'maze',name:'Laberintos',titles:['Encuentra la salida','Ayuda a llegar a casa','El camino correcto','Aventura entre curvas','Llega hasta la meta']},
- {id:'match',name:'Relacionar',titles:['Une cada pareja','¿Quién va con quién?','Relaciona las imágenes','Busca su compañero','Une y descubre']},
- {id:'pattern',name:'Patrones',titles:['Completa la secuencia','¿Qué viene después?','Continúa el patrón','Mira y completa','La serie divertida']},
- {id:'color',name:'Colorear',titles:['Un dibujo para colorear','Colorea y descubre','Mi mundo de colores','Dale vida al dibujo','Pequeño artista']},
- {id:'observe',name:'Observar',titles:['Ojo de explorador','Encuentra los iguales','Mira con atención','Busca y rodea','Detective de dibujos']},
- {id:'logic',name:'Pensar y resolver',titles:['Piensa un poquito','Elige la respuesta','Pequeño desafío','¿Cuál es diferente?','Reto para pensar']}
+const subjects=[
+['Perro','animales','dog'],['Gato','animales','cat'],['Conejo','animales','rabbit'],['Oso','animales','bear'],['León','animales','lion'],['Elefante','animales','elephant'],['Jirafa','animales','giraffe'],['Tortuga','animales','turtle'],['Zorro','animales','fox'],['Mono','animales','monkey'],
+['Pez payaso','mar','fish'],['Ballena','mar','whale'],['Pulpo','mar','octopus'],['Delfín','mar','dolphin'],['Cangrejo','mar','crab'],['Caballito de mar','mar','seahorse'],['Tiburón','mar','shark'],['Medusa','mar','jellyfish'],['Pingüino','mar','penguin'],['Estrella de mar','mar','starfish'],
+['Auto','vehiculos','car'],['Autobús','vehiculos','bus'],['Camión','vehiculos','truck'],['Tren','vehiculos','train'],['Avión','vehiculos','plane'],['Cohete','vehiculos','rocket'],['Barco','vehiculos','boat'],['Tractor','vehiculos','tractor'],['Bicicleta','vehiculos','bike'],['Helicóptero','vehiculos','helicopter'],
+['Árbol','naturaleza','tree'],['Flor','naturaleza','flower'],['Hongo','naturaleza','mushroom'],['Manzana','naturaleza','apple'],['Mariposa','naturaleza','butterfly'],['Abeja','naturaleza','bee'],['Caracol','naturaleza','snail'],['Sol','naturaleza','sun'],['Nube','naturaleza','cloud'],['Arcoíris','naturaleza','rainbow'],
+['Castillo','fantasia','castle'],['Dragón amigable','fantasia','dragon'],['Robot','fantasia','robot'],['Cohete espacial','fantasia','rocket'],['Unicornio','fantasia','unicorn'],['Corona','fantasia','crown'],['Cometa','fantasia','kite'],['Helado','fantasia','icecream'],['Regalo','fantasia','gift'],['Casa','fantasia','house']
 ];
-const tasks={
- count:['Cuenta y marca el grupo que tiene más.','Cuenta los dibujos y escribe el número en cada casilla.','Observa los grupos: ¿cuál tiene menos elementos?','Cuenta de uno en uno y completa las respuestas.','Compara las cantidades y señala la correcta.'],
- trace:['Repasa el camino con tu lápiz sin salirte de la línea.','Sigue los puntos y después intenta hacerlo tú solo.','Repasa las letras grandes y escríbelas en la pauta.','Une los puntos en orden para descubrir el dibujo.','Completa cada trazo con calma y atención.'],
- maze:['Ayuda al personaje a encontrar el camino hasta su destino.','Sigue el camino correcto sin cruzar las paredes.','Encuentra una ruta desde la salida hasta la meta.','¿Puedes llegar sin perderte en el laberinto?','Traza el camino que conecta los dos lugares.'],
- match:['Une cada dibujo con su pareja correspondiente.','Observa las imágenes y encuentra qué va con cada una.','Relaciona cada personaje con su objeto.','Traza una línea entre los dibujos que combinan.','Busca las parejas que pertenecen al mismo grupo.'],
- pattern:['Mira la secuencia y dibuja qué elemento continúa.','Descubre la regla y completa los espacios vacíos.','Observa los colores y sigue el patrón.','¿Qué figura falta para continuar la serie?','Completa la secuencia siguiendo el orden.'],
- color:['Colorea el dibujo con tus colores favoritos.','Decora la escena y añade detalles propios.','Elige tus colores y completa la ilustración.','Pinta con cuidado sin salir de las líneas.','Da vida a este personaje con mucha imaginación.'],
- observe:['Encuentra y rodea los dibujos que son iguales al modelo.','Observa con atención y descubre el elemento diferente.','Busca los detalles que han cambiado.','Cuenta cuántos dibujos especiales puedes encontrar.','Mira cada recuadro y marca el que corresponde.'],
- logic:['Observa las pistas y elige la respuesta correcta.','Piensa con calma: ¿qué grupo cumple la regla?','Compara las imágenes y resuelve el desafío.','Encuentra la figura que completa la idea.','Usa tu observación para resolver el pequeño reto.']
-};
-const ages=['3-4','5-6'];
-const names=['Una aventura en el parque','El gran desafío','Pequeños exploradores','La búsqueda divertida','Misión especial','Un día de juegos','La ruta secreta','Amigos del bosque','La fiesta de colores','El viaje fantástico'];
-const activities=[];
-for(let ti=0;ti<themes.length;ti++)for(let i=0;i<50;i++){
- const theme=themes[ti],ki=(i*3+ti*5+i%4)%kinds.length,kind=kinds[ki],age=ages[(i+ti)%2],variant=i%5;
- const noun=theme.things[(i*2+Math.floor(i/5))%theme.things.length];
- activities.push({id:ti*50+i+1,theme:theme.id,themeName:theme.name,emoji:theme.emoji,color:theme.color,accent:theme.accent,kind:kind.id,kindName:kind.name,age,title:kind.titles[(i+ti)%5]+' · '+noun.charAt(0).toUpperCase()+noun.slice(1),noun,variant,task:tasks[kind.id][(i+ti*2)%5],extra:names[(i*7+ti)%names.length]});
-}
-activities[0]={id:1,theme:'dinos',themeName:'Dinosaurios',emoji:'🦕',color:'#eaf6e8',accent:'#4b9a68',kind:'maze',kindName:'Laberintos',age:'3-4',title:'Ayuda al dinosaurio · Laberinto',noun:'dinosaurios',variant:0,task:'Encuentra el camino hasta su mamá.',asset:'assets/dinosaurio-laberinto.svg'};
+const kinds=[{id:'color',name:'Colorear',titles:['Dibujo para colorear']}];
+const tasks={color:['Colorea el dibujo con tus colores favoritos.']};
+const activities=subjects.flatMap((s,i)=>Array.from({length:5},(_,v)=>({id:i*5+v+1,title:s[0]+(v?[' alegre',' divertido',' en el jardín',' de aventura',' sonriente'][v]:'') ,theme:s[1],themeName:themes.find(t=>t.id===s[1]).name,emoji:themes.find(t=>t.id===s[1]).emoji,color:'#fff',accent:themes.find(t=>t.id===s[1]).accent,kind:'color',kindName:'Colorear',age:v%2?'5-6':'3-4',noun:s[0],type:s[2],variant:v,task:'Colorea este dibujo a tu manera.'})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function art(t,accent,seed=0,large=false){
- const palettes={futbol:['#fff','#27374b','#f7c95e'],animales:['#e8ad78','#714a35','#f5d9b6'],dinos:['#8bca91','#326d54','#e7b85e'],espacio:['#ff866e','#4f5fa7','#ffe18a'],oceano:['#79c9e8','#276a91','#ff9c83'],granja:['#fff','#a96f43','#efb1a6']};
- const p=palettes[t]||palettes.futbol,turn=seed%4;
- let body='';
- if(t==='futbol')body='<circle cx="50" cy="50" r="38" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M50 31 34 43l6 18h20l6-18zM50 31l-2-19M34 43l-18-4m52 4 18-4M40 61 27 78m33-17 13 17" fill="'+p[1]+'" stroke="'+p[1]+'" stroke-width="3"/>';
- if(t==='animales')body='<circle cx="50" cy="52" r="29" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M27 33 17 10l25 12m31 11L83 10 59 22" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><circle cx="40" cy="48" r="3.5" fill="'+p[1]+'"/><circle cx="60" cy="48" r="3.5" fill="'+p[1]+'"/><ellipse cx="50" cy="62" rx="13" ry="9" fill="'+p[2]+'"/><path d="M44 65q6 5 12 0" stroke="'+p[1]+'" stroke-width="2" fill="none"/>';
- if(t==='dinos')body='<path d="M18 76V48q0-30 34-30 26 0 34 24l12 4-10 17-14-5v22H59V63H42v17H28V63H18z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><circle cx="69" cy="37" r="3" fill="'+p[1]+'"/><path d="m30 27-8-13m25 7-1-15m19 17 8-12" stroke="'+p[1]+'" stroke-width="4"/>';
- if(t==='espacio')body='<path d="M50 8Q84 35 69 78L50 94 31 78Q16 35 50 8z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><circle cx="50" cy="47" r="10" fill="#d8efff" stroke="'+p[1]+'" stroke-width="3"/><path d="M31 64 12 82l23-3m34-15 19 18-23-3M42 88l8 19 8-19" fill="'+p[2]+'" stroke="'+p[1]+'" stroke-width="3"/>';
- if(t==='oceano')body='<path d="M12 51Q49 8 82 51 49 94 12 51z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M80 51l19-21v42z" fill="'+p[2]+'" stroke="'+p[1]+'" stroke-width="4"/><circle cx="35" cy="43" r="4" fill="'+p[1]+'"/><path d="M38 61q10 8 20 0" stroke="'+p[1]+'" stroke-width="2" fill="none"/>';
- if(t==='granja')body='<path d="M22 31 9 13l26 8m43 10 13-18-26 8" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><rect x="18" y="23" width="64" height="60" rx="23" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><ellipse cx="50" cy="67" rx="22" ry="14" fill="'+p[2]+'"/><circle cx="38" cy="47" r="4" fill="'+p[1]+'"/><circle cx="62" cy="47" r="4" fill="'+p[1]+'"/>';
- const deco=Array.from({length:3},(_,i)=>'<circle cx="'+(12+i*39)+'" cy="'+(10+(i%2)*88)+'" r="3" fill="'+accent+'" opacity=".55"/>').join('');
- return '<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg"><g>'+deco+'<g transform="rotate('+(turn*4-6)+' 50 55)">'+body+'</g></g></svg>';
-}
-function sheet(a,small=false){
- if(a.asset)return '<img src="'+a.asset+'" alt="'+esc(a.title)+'" style="width:100%;height:100%;object-fit:contain;display:block;background:#fff"/>';
- const seed=a.id,accent=a.accent,theme=a.theme,kind=a.kind,n=a.age==='3-4'?3+(seed%3):5+(seed%4),thing=art(theme,accent,seed);
- const title=a.title.split(' · ')[0],foot='<text x="30" y="817" font-size="10" fill="#9299a2">Nombre: __________________________</text><text x="560" y="817" font-size="10" text-anchor="end" fill="#9299a2">¡Lo estás haciendo genial! ✦</text>';
- let content='';
- if(kind==='count'){
-  content=Array.from({length:4},(_,r)=>{let c=(n+r+(seed%2))%8+2;return '<rect x="38" y="'+(220+r*135)+'" width="524" height="112" rx="16" fill="#fff" stroke="#e9e4dc" stroke-width="2"/>'+Array.from({length:c},(_,j)=>'<g transform="translate('+(65+(j%7)*65)+' '+(235+Math.floor(j/7)*48+r*135)+') scale(.38)">'+art(theme,accent,seed+j+r)+'</g>').join('')+'<rect x="495" y="'+(247+r*135)+'" width="42" height="42" rx="8" fill="white" stroke="#aab6c3" stroke-width="2" stroke-dasharray="5 4"/>';}).join('');
- }else if(kind==='trace'){
-  const letter=['A','M','S','L','P','O','R','T'][(seed*3)%8];
-  content='<g fill="none" stroke="#aeb9c5" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"><path d="M75 300V210h110v90M220 300V210h110v90M365 300V210h110v90"/></g><g font-size="115" font-weight="900" fill="none" stroke="#aeb9c5" stroke-width="2" stroke-dasharray="5 5" text-anchor="middle"><text x="130" y="470">'+letter+'</text><text x="300" y="470">'+letter+'</text><text x="470" y="470">'+letter+'</text></g><path d="M65 550H535M65 650H535" stroke="#aeb9c5" stroke-width="2"/>'+Array.from({length:4},(_,i)=>'<circle cx="'+(90+i*125)+'" cy="600" r="8" fill="'+accent+'" opacity=".45"/>').join('')+'<g transform="translate(245 680) scale(.8)">'+thing+'</g>';
- }else if(kind==='maze'){
-  const walls=Array.from({length:7},(_,i)=>{let x=90+(i%3)*130,y=245+Math.floor(i/3)*125;return '<path d="M'+x+' '+y+'h85v48h-48v42" fill="none" stroke="'+(i%2?'#52708a':'#32465d')+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';}).join('');
-  content='<rect x="45" y="210" width="510" height="500" rx="20" fill="#fffdf8" stroke="#34465d" stroke-width="4"/>'+walls+'<path d="M45 235h30M525 685h30" stroke="#56a77c" stroke-width="9" stroke-linecap="round"/><text x="55" y="200" font-size="13" fill="#398365">SALIDA</text><text x="510" y="735" font-size="13" fill="#398365">META</text><g transform="translate(65 230) scale(.55)">'+thing+'</g><g transform="translate(455 650) scale(.55)">'+thing+'</g>';
- }else if(kind==='match'){
-  content=Array.from({length:3},(_,i)=>'<rect x="45" y="'+(230+i*165)+'" width="210" height="130" rx="14" fill="#fff" stroke="#e9e4dc" stroke-width="2"/><g transform="translate(105 '+(245+i*165)+') scale(.75)">'+art(theme,accent,seed+i)+'</g><circle cx="280" cy="'+(295+i*165)+'" r="5" fill="#32465d"/><circle cx="325" cy="'+(295+i*165)+'" r="5" fill="#32465d"/><rect x="350" y="'+(230+i*165)+'" width="205" height="130" rx="14" fill="#fff" stroke="#e9e4dc" stroke-width="2"/><text x="452" y="'+(305+i*165)+'" text-anchor="middle" font-size="18" font-weight="800" fill="#40536a">'+esc(a.noun)+'</text>').join('');
- }else if(kind==='pattern'){
-  content=Array.from({length:2},(_,r)=>'<rect x="42" y="'+(270+r*230)+'" width="516" height="165" rx="15" fill="#fff" stroke="#e9e4dc" stroke-width="2"/>'+Array.from({length:4},(_,i)=>'<g transform="translate('+(62+i*112)+' '+(300+r*230)+') scale(.7)">'+art(theme,accent,seed+i+(r*2))+'</g>').join('')+'<rect x="465" y="'+(320+r*230)+'" width="70" height="70" rx="10" fill="white" stroke="#aab6c3" stroke-width="3" stroke-dasharray="6 5"/>').join('');
- }else if(kind==='color'){
-  content='<rect x="65" y="220" width="470" height="480" rx="30" fill="#fff" stroke="#e9e4dc" stroke-width="2"/><g transform="translate(175 300) scale(2.3)">'+art(theme,accent,seed)+'</g>'+Array.from({length:8},(_,i)=>'<path d="M'+(100+i*55)+' 740l10 -18 10 18z" fill="none" stroke="'+accent+'" stroke-width="2"/>').join('');
- }else if(kind==='observe'){
-  content='<rect x="175" y="210" width="250" height="105" rx="15" fill="#fff6df" stroke="#efdcae" stroke-width="2"/><text x="300" y="235" font-size="13" text-anchor="middle" fill="#8c6a28" font-weight="800">MODELO</text><g transform="translate(255 240) scale(.58)">'+thing+'</g>'+Array.from({length:6},(_,i)=>'<rect x="'+(48+(i%3)*175)+'" y="'+(350+Math.floor(i/3)*190)+'" width="155" height="155" rx="15" fill="#fff" stroke="#e9e4dc" stroke-width="2"/><g transform="translate('+(85+(i%3)*175)+' '+(380+Math.floor(i/3)*190)+') scale(.82)">'+art(theme,accent,seed+(i%3===0?i: i+3))+'</g>').join('');
- }else{
-  content='<text x="300" y="245" text-anchor="middle" font-size="22" font-weight="850" fill="#33465d">¿Qué grupo tiene más?</text>'+[0,1].map((r)=>'<rect x="'+(48+r*265)+'" y="300" width="205" height="280" rx="18" fill="#fff" stroke="#e9e4dc" stroke-width="2"/>'+Array.from({length:n+r+(seed%2)},(_,i)=>'<g transform="translate('+(75+r*265+(i%3)*58)+' '+(330+Math.floor(i/3)*75)+') scale(.48)">'+art(theme,accent,seed+i+r)+'</g>').join('')+'<text x="'+(150+r*265)+'" y="625" font-size="20" text-anchor="middle" font-weight="850" fill="#40536a">GRUPO '+(r?'B':'A')+'</text><circle cx="'+(150+r*265)+'" cy="690" r="23" fill="white" stroke="#aab6c3" stroke-width="2" stroke-dasharray="5 4"/>').join('');
+function art(type,accent,seed=0){
+ const ink='#202b38', line='fill="white" stroke="'+ink+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+ const eye=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+ink+'"/>';
+ const variants=['<path d="M-22 -48q22 -30 44 0" '+line+'/>','<path d="M-38 0q38 25 76 0" '+line+'/>','<circle cx="0" cy="-5" r="58" '+line+'/>','<path d="M-45 -35l90 70m0-70l-90 70" '+line+'/>','<path d="M-35 -55l70 110m0-110l-70 110" '+line+'/>'];
+ let b='';
+ switch(type){
+ case 'dog': b='<path d="M-65 -35q-45 -60 -55 5q-5 38 38 45M65 -35q45 -60 55 5q5 38 -38 45" '+line+'/><ellipse cy="8" rx="73" ry="70" '+line+'/>'+eye(-25,-8)+eye(25,-8)+'<ellipse cy="22" rx="18" ry="13" '+line+'/><path d="M0 35q-12 20 -28 4m28 -4q12 20 28 4" '+line+'/>';
+ break;
+ case 'cat': b='<path d="M-62 -28l-18 -62 55 35m45 0 55 -35 -18 62" '+line+'/><circle cy="8" r="72" '+line+'/>'+eye(-25,-4)+eye(25,-4)+'<path d="M-12 22l12 10 12 -10m-12 10v16m-60 -18h42m48 0h42" '+line+'/>';
+ break;
+ case 'rabbit': b='<ellipse cx="-30" cy="-75" rx="23" ry="65" '+line+'/><ellipse cx="30" cy="-75" rx="23" ry="65" '+line+'/><circle cy="20" r="68" '+line+'/>'+eye(-24,8)+eye(24,8)+'<ellipse cy="35" rx="14" ry="10" '+line+'/>';
+ break;
+ case 'bear': b='<circle cy="8" r="73" '+line+'/><circle cx="-52" cy="-48" r="25" '+line+'/><circle cx="52" cy="-48" r="25" '+line+'/>'+eye(-25,-3)+eye(25,-3)+'<ellipse cy="30" rx="27" ry="22" '+line+'/>';
+ break;
+ case 'lion': b='<path d="M0 -92l18 25 35 -20 3 34 38 15 -24 27 15 34 -37 4 -15 35 -33 -22 -33 22 -15 -35 -37 -4 15 -34 -24 -27 38 -15 3 -34 35 20z" '+line+'/><circle cy="8" r="57" '+line+'/>'+eye(-20,-4)+eye(20,-4)+'<path d="M-12 25q12 12 24 0" '+line+'/>';
+ break;
+ case 'elephant': b='<path d="M-67 -38q-50 -45 -60 15q-5 45 45 50M67 -38q50 -45 60 15q5 45 -45 50" '+line+'/><ellipse cy="0" rx="70" ry="62" '+line+'/><path d="M-18 35q-10 60 20 60 22 0 18 -32" '+line+'/>'+eye(-27,-10)+eye(27,-10);
+ break;
+ case 'giraffe': b='<path d="M-45 85v-95q-35 -40 -15 -70h120q20 30 -15 70v95" '+line+'/><path d="M-32 -75l-8 -32m80 32 8 -32" '+line+'/><circle cx="-40" cy="-110" r="9" '+line+'/><circle cx="40" cy="-110" r="9" '+line+'/><circle cx="-20" cy="-38" r="10" '+line+'/><circle cx="25" cy="15" r="13" '+line+'/><circle cx="-28" cy="55" r="12" '+line+'/>'+eye(-20,-82)+eye(20,-82);
+ break;
+ case 'turtle': b='<ellipse rx="75" ry="55" '+line+'/><circle cx="85" cy="-5" r="28" '+line+'/><path d="M-48 -42l-25 -30m25 120-25 30m90-120 25 -30m-25 120 25 30" '+line+'/><path d="M-35 -15l35 -30 35 30 -35 35z" '+line+'/>'+eye(93,-12);
+ break;
+ case 'fox': b='<path d="M-65 -30l-10 -70 65 35m45 0 65 -35 -10 70" '+line+'/><path d="M-65 -30q0 -55 65 -55t65 55v55q0 60 -65 60t-65 -60z" '+line+'/>'+eye(-24,-5)+eye(24,-5)+'<path d="M-20 25l20 18 20 -18" '+line+'/>';
+ break;
+ case 'monkey': b='<circle cy="0" r="68" '+line+'/><circle cx="-62" cy="-5" r="25" '+line+'/><circle cx="62" cy="-5" r="25" '+line+'/><ellipse cy="35" rx="43" ry="30" '+line+'/>'+eye(-25,-15)+eye(25,-15);
+ break;
+ case 'fish': b='<path d="M-78 0q75 -85 145 0 -70 85 -145 0z" '+line+'/><path d="M65 0l55 -48v96z" '+line+'/>'+eye(-35,-10)+'<path d="M-5 -30l25 30 -25 30" '+line+'/>';
+ break;
+ case 'whale': b='<path d="M-95 15q0 -80 90 -80 75 0 100 60l45 -35v90l-45 -35q-25 60 -100 60 -90 0 -90 -60z" '+line+'/><path d="M-10 -68q-8 -38 20 -52 25 -12 30 8" '+line+'/>'+eye(45,-5);
+ break;
+ case 'octopus': b='<circle cy="-30" r="58" '+line+'/><path d="M-42 15q-65 15 -55 75 5 25 30 8m0-83q-35 35 -12 85 12 22 32 3m15-88q-5 55 18 88 20 20 34 -4m-7-85q40 35 12 80 -14 18 -30 5m50-75q55 15 45 65 -5 24 -28 12" '+line+'/>'+eye(-20,-35)+eye(20,-35);
+ break;
+ case 'dolphin': b='<path d="M-95 20q35 -80 120 -55l35 -38 5 52q35 15 55 48 -50 10 -70 45l-20 -35q-60 35 -125 -17z" '+line+'/><path d="M-5 -32l25 -38 10 48" '+line+'/>'+eye(35,-5);
+ break;
+ case 'crab': b='<ellipse cy="20" rx="65" ry="48" '+line+'/><path d="M-55 -10l-50 -55m50 55-65 -5m175 5 50 -55m-50 55 65 -5M-35 55l-35 35m70-35-10 40m45-40 10 40m25-40 35 35" '+line+'/><circle cx="-30" cy="-25" r="18" '+line+'/><circle cx="30" cy="-25" r="18" '+line+'/>'+eye(-30,-25)+eye(30,-25);
+ break;
+ case 'seahorse': b='<path d="M35 -75q-75 -40 -90 30 -10 50 30 60 35 10 20 40 -20 35 25 50 45 15 50 -20" '+line+'/><path d="M35 -75l45 -10 -25 35m-75 5 25 20" '+line+'/>'+eye(20,-52);
+ break;
+ case 'shark': b='<path d="M-100 0q65 -75 150 -30l35 -55 10 75 45 10 -45 15 -10 75 -35 -55q-85 45 -150 -35z" '+line+'/><path d="M-5 32l12 28 12 -28" '+line+'/>'+eye(35,-15);
+ break;
+ case 'jellyfish': b='<path d="M-70 10a70 70 0 0 1 140 0z" '+line+'/><path d="M-50 10q-15 65 5 80m20-80q-5 70 10 80m25-80q10 70 25 80m20-80q20 60 5 80" '+line+'/>'+eye(-25,-15)+eye(25,-15);
+ break;
+ case 'penguin': b='<path d="M0 -90q75 0 72 95l-15 80h-114l-15 -80q-3 -95 72 -95z" '+line+'/><ellipse cy="25" rx="43" ry="57" '+line+'/><path d="M-65 -5l-45 50 45 10m130-60 45 50 -45 10" '+line+'/>'+eye(-23,-30)+eye(23,-30)+'<path d="M-15 -5l15 18 15 -18" '+line+'/>';
+ break;
+ case 'starfish': b='<path d="M0 -100l25 65 70 -20 -42 58 48 58 -75 -5 -26 70 -25 -70 -75 5 48 -58 -42 -58 70 20z" '+line+'/>'+eye(-20,-8)+eye(20,-8)+'<path d="M-10 20q10 10 20 0" '+line+'/>';
+ break;
+ case 'car': b='<path d="M-95 25l15 -45 35 -35h90l40 35 15 45v35h-195z" '+line+'/><path d="M-42 -50h75l30 35h-135z" '+line+'/><circle cx="-55" cy="60" r="23" '+line+'/><circle cx="55" cy="60" r="23" '+line+'/>';
+ break;
+ case 'bus': b='<rect x="-95" y="-65" width="190" height="135" rx="25" '+line+'/>'+[-65,-20,25,65].map(x=>'<rect x="'+(x-15)+'" y="-42" width="30" height="40" rx="5" '+line+'/>').join('')+'<circle cx="-55" cy="72" r="20" '+line+'/><circle cx="55" cy="72" r="20" '+line+'/>';
+ break;
+ case 'truck': b='<path d="M-100 -55h115v115h-115z" '+line+'/><path d="M15 -20h55l35 45v35H15z" '+line+'/><path d="M35 -5h28l22 30H35z" '+line+'/><circle cx="-55" cy="68" r="22" '+line+'/><circle cx="65" cy="68" r="22" '+line+'/>';
+ break;
+ case 'train': b='<rect x="-90" y="-60" width="180" height="120" rx="22" '+line+'/>'+[-55,0,55].map(x=>'<rect x="'+(x-18)+'" y="-35" width="36" height="40" rx="5" '+line+'/>').join('')+'<circle cx="-50" cy="70" r="20" '+line+'/><circle cx="50" cy="70" r="20" '+line+'/><path d="M-115 95h230" '+line+'/>';
+ break;
+ case 'plane': b='<path d="M-100 0l80 -20 25 -75 25 5 0 70 70 20 0 25 -70 0 -10 45 -20 0 -15 -45 -85 0z" '+line+'/>';
+ break;
+ case 'rocket': b='<path d="M0 -105q65 50 55 135l-55 45 -55 -45q-10 -85 55 -135z" '+line+'/><circle cy="-15" r="22" '+line+'/><path d="M-55 20l-45 45 45 0m110-45 45 45 -45 0M-25 75l25 50 25 -50" '+line+'/>';
+ break;
+ case 'boat': b='<path d="M-105 20h210l-35 60h-140z" '+line+'/><path d="M-5 15v-100l75 100z" '+line+'/><path d="M-15 -70h-65v85h65" '+line+'/>';
+ break;
+ case 'tractor': b='<path d="M-65 -30h75v75h-75z" '+line+'/><path d="M10 -10h55l25 45h-80z" '+line+'/><circle cx="-45" cy="60" r="33" '+line+'/><circle cx="65" cy="55" r="23" '+line+'/>';
+ break;
+ case 'bike': b='<circle cx="-60" cy="35" r="48" '+line+'/><circle cx="65" cy="35" r="48" '+line+'/><path d="M-60 35l35 -65 35 65h-70l45 -65 45 65m-55 -65h-25m55 0h25" '+line+'/>';
+ break;
+ case 'helicopter': b='<path d="M-75 -10h130q35 0 35 35t-35 35h-130q-35 0-35-35t35-35z" '+line+'/><path d="M-5 -10v-40m-80 -5h160m-45 5h60m-15 0v-20M50 30h50l20 25" '+line+'/><circle cx="-40" cy="30" r="6" fill="'+ink+'"/>';
+ break;
+ case 'tree': b='<path d="M-20 25h40v90h-40z" '+line+'/><circle cx="0" cy="-25" r="65" '+line+'/><circle cx="-45" cy="0" r="38" '+line+'/><circle cx="45" cy="0" r="38" '+line+'/>';
+ break;
+ case 'flower': b='<circle cy="0" r="25" '+line+'/>'+Array.from({length:8},(_,i)=>'<ellipse cx="0" cy="-58" rx="22" ry="38" transform="rotate('+(i*45)+' 0 0)" '+line+'/>').join('')+'<path d="M0 25v95m0-45q-55 -35 -60 5 35 35 60 -5m0 25q55 -35 60 5 -35 35 -60 -5" '+line+'/>';
+ break;
+ case 'mushroom': b='<path d="M-85 -5q0-85 85-85t85 85z" '+line+'/><path d="M-35 -5h70l15 100h-100z" '+line+'/><circle cx="-35" cy="-35" r="9" '+line+'/><circle cx="30" cy="-50" r="10" '+line+'/>';
+ break;
+ case 'apple': b='<path d="M0 -45q-70 -50 -85 30 -15 75 55 110 25 12 30 -5 5 17 30 5 70 -35 55 -110 -15 -80 -85 -30z" '+line+'/><path d="M0 -45q-10 -45 30 -65" '+line+'/>';
+ break;
+ case 'butterfly': b='<path d="M0 0q-65 -100 -95 -35 -25 55 80 55 -105 0 -80 55 30 65 95 -35 65 100 95 35 25 -55 -80 -55 105 0 80 -55 -30 -65 -95 35z" '+line+'/><path d="M0 -5v100m0-100q-35 -75 -55 -65m55 65q35 -75 55 -65" '+line+'/>';
+ break;
+ case 'bee': b='<ellipse cy="5" rx="70" ry="45" '+line+'/><path d="M-25 -35v80m45-80v80" '+line+'/><ellipse cx="-35" cy="-55" rx="28" ry="20" '+line+'/><ellipse cx="35" cy="-55" rx="28" ry="20" '+line+'/><path d="M-35 -40l-20 -30m90 30 20 -30" '+line+'/>'+eye(-25,-5)+eye(25,-5);
+ break;
+ case 'snail': b='<path d="M-90 50h180q-5-45 -45-45h-20q-5-65 -65-65 -60 0-60 60 0 55 60 55z" '+line+'/><circle cx="-35" cy="-5" r="43" '+line+'/><path d="M-35 -40q-35 35 0 70 35 -35 0 -70z" '+line+'/><path d="M55 5v-55m25 55v-55" '+line+'/>'+eye(55,-58)+eye(80,-58);
+ break;
+ case 'sun': b='<circle r="58" '+line+'/>'+Array.from({length:12},(_,i)=>'<path d="M0 -78v-28" transform="rotate('+(i*30)+' 0 0)" '+line+'/>').join('')+eye(-20,-8)+eye(20,-8)+'<path d="M-20 18q20 25 40 0" '+line+'/>';
+ break;
+ case 'cloud': b='<path d="M-85 45q-45-5-35-50 10-35 48-25 10-55 65-55 50 0 60 55 50-5 55 40 5 40-40 40z" '+line+'/>';
+ break;
+ case 'rainbow': b='<path d="M-105 70a105 105 0 0 1 210 0M-75 70a75 75 0 0 1 150 0M-45 70a45 45 0 0 1 90 0" '+line+'/>';
+ break;
+ case 'castle': b='<path d="M-95 85v-110h35v-35h35v35h50v-35h35v35h35v110z" '+line+'/><path d="M-15 85v-65q15-35 30 0v65" '+line+'/><rect x="-70" y="5" width="25" height="35" '+line+'/><rect x="45" y="5" width="25" height="35" '+line+'/>';
+ break;
+ case 'dragon': b='<path d="M-65 45q-40-70 15-105 55-35 100 10l35 0 -20 30 25 25 -55 0q-20 65-80 50l-20 30z" '+line+'/><path d="M-35 -35l-45 -65 85 35m35 5 45 -45 -10 70" '+line+'/>'+eye(25,-25);
+ break;
+ case 'robot': b='<rect x="-65" y="-75" width="130" height="120" rx="20" '+line+'/><rect x="-85" y="45" width="170" height="60" rx="15" '+line+'/><path d="M0 -75v-35m-20 -5h40" '+line+'/><circle cx="-30" cy="-25" r="10" '+line+'/><circle cx="30" cy="-25" r="10" '+line+'/><path d="M-25 10h50" '+line+'/>';
+ break;
+ case 'unicorn': b='<path d="M-65 -25q-15-70 25-80l40 65q65-55 80 15 15 80-55 100-75 20-90-100z" '+line+'/><path d="M-5 -40l20 -80 20 80" '+line+'/><path d="M-45 -5q20 15 40 0" '+line+'/>'+eye(25,-10);
+ break;
+ case 'crown': b='<path d="M-95 65l-20 -100 60 45 55 -85 55 85 60 -45 -20 100z" '+line+'/><path d="M-95 65h190" '+line+'/>';
+ break;
+ case 'kite': b='<path d="M0 -105l75 105 -75 105 -75 -105z" '+line+'/><path d="M0 -105v210m-75 -105h150m-75 105q-35 40 0 60 35 20 0 40" '+line+'/>';
+ break;
+ case 'icecream': b='<path d="M-65 0h130l-65 115z" '+line+'/><circle cx="-30" cy="-30" r="40" '+line+'/><circle cx="35" cy="-35" r="40" '+line+'/><circle cy="-75" r="35" '+line+'/>';
+ break;
+ case 'gift': b='<rect x="-85" y="-35" width="170" height="125" rx="8" '+line+'/><path d="M0 -35v125m-85 -75h170" '+line+'/><path d="M0 -35q-70-5-60-50 30-25 60 50 30-75 60-50 10 45-60 50z" '+line+'/>';
+ break;
+ case 'house': b='<path d="M-95 -5l95 -85 95 85v100h-190z" '+line+'/><rect x="-25" y="30" width="50" height="65" '+line+'/><rect x="-70" y="0" width="35" height="35" '+line+'/><rect x="35" y="0" width="35" height="35" '+line+'/>';
+ break;
  }
- const instruction=esc(a.task);
- return '<svg viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="850" fill="#fff"/><rect x="12" y="12" width="576" height="826" fill="none" stroke="#eee8df" stroke-width="1"/><path d="M32 70H568" stroke="#e9e1d6" stroke-width="2"/><text x="34" y="48" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#e46f59">✦ PEQUEÑOS CRAQUES</text><rect x="474" y="27" width="94" height="28" rx="14" fill="#edf7f0"/><text x="521" y="45" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#3b8061" text-anchor="middle">'+(a.age==='3-4'?'3–4':'5–6')+' años</text><text x="300" y="125" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#29394e" text-anchor="middle">'+esc(title)+'</text><text x="300" y="157" font-family="Arial,sans-serif" font-size="13" fill="#68778a" text-anchor="middle">'+instruction+'</text><rect x="36" y="180" width="528" height="1" fill="#f1ece5"/>'+content+'<path d="M32 790H568" stroke="#e9e1d6" stroke-width="1"/>'+foot+'</svg>';
+ const extras=['<path d="M-55 -105q55 -45 110 0" '+line+'/>','<circle cx="-78" cy="-78" r="10" '+line+'/><circle cx="78" cy="-78" r="10" '+line+'/>','<path d="M-95 95l25 -20 25 20m40 0 25 -20 25 20" '+line+'/>','<path d="M-35 -115l12 20 23 -20 23 20 12 -20" '+line+'/>','<circle cx="0" cy="0" r="100" fill="none" stroke="'+ink+'" stroke-width="4" stroke-dasharray="5 13"/>'];
+ return '<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg"><g transform="translate(120 132) rotate('+((seed%5)-2)*3+') scale('+(0.88+(seed%3)*0.04)+')">'+b+extras[seed%extras.length]+'</g></svg>';
 }
+function sheet(a){return '<svg viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="850" fill="#fff"/><g transform="translate(300 425) scale(2.05)">'+art(a.type,a.accent,a.id)+'</g></svg>';}
+
 let selectedTheme='all',page=1,pageSize=18,visible=[],opened=null;
 function renderFilters(){document.getElementById('themeFilters').innerHTML='<button class="chip active" data-theme="all">Todos</button>'+themes.map(t=>'<button class="chip" data-theme="'+t.id+'">'+t.emoji+' '+t.name+'</button>').join('');document.querySelectorAll('#themeFilters .chip').forEach(b=>b.onclick=()=>{selectedTheme=b.dataset.theme;document.querySelectorAll('#themeFilters .chip').forEach(x=>x.classList.toggle('active',x===b));page=1;render();});}
 function filterItems(){let q=(document.getElementById('search').value+' '+document.getElementById('quickSearch').value).trim().toLocaleLowerCase('es'),age=document.getElementById('ageFilter').value,type=document.getElementById('typeFilter').value;let list=activities.filter(a=>(selectedTheme==='all'||a.theme===selectedTheme)&&(age==='all'||a.age===age)&&(type==='all'||a.kind===type)&&(!q||(a.title+' '+a.task+' '+a.themeName+' '+a.kindName+' '+a.noun).toLocaleLowerCase('es').includes(q)));let sort=document.getElementById('sort').value;if(sort==='az')list.sort((a,b)=>a.title.localeCompare(b.title,'es'));if(sort==='age')list.sort((a,b)=>a.age.localeCompare(b.age));return list;}
 function render(){let list=filterItems();visible=list;let pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.min(page,pages);let start=(page-1)*pageSize;document.getElementById('grid').innerHTML=list.slice(start,start+pageSize).map(a=>'<article class="card" data-id="'+a.id+'"><div class="thumb"><div class="mini">'+sheet(a)+'</div></div><div class="cardbody"><div class="cardtitle">'+esc(a.title)+'</div><div class="meta"><span>'+a.emoji+' '+a.themeName+' · '+a.age.replace('-','–')+'</span><span class="tagmini">'+a.kindName.split(' ')[0]+'</span></div></div></article>').join('');document.getElementById('resultCount').textContent=list.length+' FICHAS';document.getElementById('empty').style.display=list.length?'none':'block';document.getElementById('pageInfo').textContent='Página '+page+' de '+pages;document.getElementById('prev').disabled=page===1;document.getElementById('next').disabled=page===pages;document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openCard(Number(c.dataset.id)));}
-function openCard(id){opened=activities.find(a=>a.id===id);if(!opened)return;document.getElementById('preview').innerHTML=sheet(opened);document.getElementById('detailMeta').textContent=opened.themeName.toUpperCase()+' · '+opened.age.replace('-','–')+' AÑOS · '+opened.kindName.toUpperCase();document.getElementById('detailTitle').textContent=opened.title;document.getElementById('detailDesc').textContent=opened.task+' Esta ficha está diseñada para imprimir en una hoja A4 y realizarla con lápices de colores o grafito.';document.getElementById('overlay').classList.add('show');}
+function openCard(id){opened=activities.find(a=>a.id===id);if(!opened)return;document.getElementById('preview').innerHTML=sheet(opened);document.getElementById('detailMeta').textContent=opened.themeName.toUpperCase()+' · DIBUJO '+String(opened.id).padStart(3,'0');document.getElementById('detailTitle').textContent=opened.title;document.getElementById('detailDesc').textContent='Un dibujo original para colorear. Descárgalo e imprímelo en una hoja A4.';document.getElementById('overlay').classList.add('show');}
 function printOne(){if(!opened)return;let root=document.getElementById('printRoot');root.innerHTML='<div class="printpage">'+sheet(opened)+'</div>';root.style.display='block';window.print();root.style.display='none';}
 renderFilters();render();
 ['search','quickSearch','ageFilter','typeFilter','sort'].forEach(id=>document.getElementById(id).addEventListener(id.includes('Filter')||id==='sort'?'change':'input',()=>{page=1;render();}));
