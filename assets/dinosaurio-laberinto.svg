@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="1491" viewBox="0 0 1055 1491">
+<defs>
+ <linearGradient id="banner" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#ffd66f"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4bb9f3"/><stop offset="1" stop-color="#1676d2"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#173c62" flood-opacity=".15"/></filter>
+</defs>
+<rect width="1055" height="1491" fill="#fff"/>
+<rect x="20" y="20" width="1015" height="1451" rx="30" fill="none" stroke="#2186df" stroke-width="9"/>
+<path d="M44 36H1011" stroke="#c9e9ff" stroke-width="5"/>
+<path d="M58 165Q527 190 997 165" fill="none" stroke="#e8f4fb" stroke-width="3"/>
+<g filter="url(#shadow)">
+ <path d="M105 55Q527 5 950 55L925 190Q527 235 130 190Z" fill="url(#banner)" stroke="#e9a72e" stroke-width="5"/>
+ <text x="527" y="126" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="65" font-weight="900" fill="#173e68">¡Ayuda al dinosaurio!</text>
+</g>
+<text x="527" y="252" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-size="32" font-weight="700" fill="#32475f">Encuentra el camino hasta su mamá.</text>
+<g fill="#ffcf55" stroke="#e9a72e" stroke-width="3">
+ <path d="M95 290l12 25 28 4-20 19 5 27-25-13-24 13 5-27-20-19 28-4z"/>
+ <path d="M950 285l10 22 24 4-17 16 4 24-21-11-21 11 4-24-17-16 24-4z"/>
+ <path d="M100 1160l10 22 24 4-17 16 4 24-21-11-21 11 4-24-17-16 24-4z"/>
+ <path d="M953 1190l10 22 24 4-17 16 4 24-21-11-21 11 4-24-17-16 24-4z"/>
+</g>
+<g fill="#77c96d" opacity=".95">
+ <path d="M50 425q35-75 70 0-35-18-70 0M925 430q35-75 70 0-35-18-70 0M50 1320q35-75 70 0-35-18-70 0M925 1320q35-75 70 0-35-18-70 0"/>
+</g>
+<!-- Baby triceratops -->
+<g transform="translate(115 330)">
+ <ellipse cx="128" cy="245" rx="122" ry="24" fill="#dff2d8"/>
+ <path d="M65 206Q15 174 20 115Q28 35 118 37Q210 32 224 110L245 130 223 177Q204 228 134 230Z" fill="#58c78a" stroke="#245d54" stroke-width="9"/>
+ <path d="M47 110Q-8 85 18 30Q43 49 69 58M86 55Q75-5 127 4Q144 27 130 47M150 55Q180-5 215 29Q210 62 186 82" fill="#8be0a6" stroke="#245d54" stroke-width="8"/>
+ <path d="M48 111Q16 57 68 35Q102 19 131 43Q158 14 196 43Q239 75 207 139Q176 183 100 169Z" fill="#70d59a" stroke="#245d54" stroke-width="8"/>
+ <ellipse cx="150" cy="120" rx="55" ry="46" fill="#a9e9bc" stroke="#245d54" stroke-width="7"/>
+ <circle cx="166" cy="105" r="11" fill="#173e52"/><circle cx="169" cy="101" r="4" fill="#fff"/>
+ <path d="M164 145q25 17 43-2" fill="none" stroke="#245d54" stroke-width="7" stroke-linecap="round"/>
+ <path d="M88 220v35m91-35v35" stroke="#245d54" stroke-width="20" stroke-linecap="round"/>
+ <path d="M18 150Q-30 183-45 160" fill="none" stroke="#245d54" stroke-width="11" stroke-linecap="round"/>
+ <path d="M-22 162l-18 15m26-20-7 22" stroke="#245d54" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g transform="translate(115 600)">
+ <rect x="0" y="0" width="825" height="690" rx="26" fill="#fbfdff" stroke="#dcecf6" stroke-width="4"/>
+ <!-- Maze corridors -->
+ <path d="M80 90H730V210H190V330H790V450H100V570H700V630" fill="none" stroke="#29445f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M80 90V210H130V450H250V510H450V390H620V270H730V210" fill="none" stroke="#29445f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M190 330V450H370V570H530V510H700" fill="none" stroke="#29445f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M350 90V210M500 90V150M620 210V330M790 330V450M100 570V630M250 510V630" fill="none" stroke="#29445f" stroke-width="24" stroke-linecap="round"/>
+ <path d="M80 90H160M700 630H785" stroke="#50b879" stroke-width="18" stroke-linecap="round"/>
+ <text x="80" y="55" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#31845b">SALIDA</text>
+ <text x="785" y="675" text-anchor="end" font-family="Arial,sans-serif" font-size="23" font-weight="900" fill="#31845b">META</text>
+</g>
+<!-- Parent dino -->
+<g transform="translate(760 1265) scale(.72)">
+ <ellipse cx="135" cy="170" rx="115" ry="20" fill="#e6f3dc"/>
+ <path d="M45 135Q5 90 35 40Q65-5 145 20Q225 25 225 100L250 125 205 160H70Z" fill="#9b82e8" stroke="#51427d" stroke-width="10"/>
+ <path d="M42 48Q-5 10 38-20Q72-8 84 22M95 25Q83-35 132-42Q155-15 142 22M160 26Q195-28 223 8Q215 40 190 49" fill="#b9a6ff" stroke="#51427d" stroke-width="9"/>
+ <ellipse cx="155" cy="80" rx="53" ry="42" fill="#d4c8ff" stroke="#51427d" stroke-width="8"/>
+ <circle cx="172" cy="69" r="10" fill="#1d3150"/><circle cx="175" cy="65" r="4" fill="#fff"/>
+ <path d="M169 104q22 15 40-3" fill="none" stroke="#51427d" stroke-width="7" stroke-linecap="round"/>
+ <path d="M80 145v40m90-40v40" stroke="#51427d" stroke-width="20" stroke-linecap="round"/>
+</g>
+<path d="M42 1370H1013" stroke="#dbe8ef" stroke-width="3"/>
+<text x="58" y="1420" font-family="Arial,sans-serif" font-size="25" fill="#40556b">Nombre:</text>
+<path d="M180 1425H540" stroke="#60758a" stroke-width="3"/>
+<text x="990" y="1420" text-anchor="end" font-family="Arial,sans-serif" font-size="22" fill="#5c8b72">¡Tú puedes! ★</text>
+</svg>
