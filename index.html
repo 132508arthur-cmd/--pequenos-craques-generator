@@ -83,7 +83,7 @@ const tasks={color:['Colorea el dibujo con tus colores favoritos.']};
 const activities=subjects.flatMap((s,i)=>Array.from({length:5},(_,v)=>({id:i*5+v+1,title:s[0]+(v?[' alegre',' divertido',' en el jardín',' de aventura',' sonriente'][v]:'') ,theme:s[1],themeName:themes.find(t=>t.id===s[1]).name,emoji:themes.find(t=>t.id===s[1]).emoji,color:'#fff',accent:themes.find(t=>t.id===s[1]).accent,kind:'color',kindName:'Colorear',age:v%2?'5-6':'3-4',noun:s[0],type:s[2],variant:v,task:'Colorea este dibujo a tu manera.'})));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function art(type,accent,seed=0){
- const ink='#202b38', line='fill="white" stroke="'+ink+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+ const ink='#202b38', line='fill="white" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"';
  const eye=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+ink+'"/>';
  const variants=['<path d="M-22 -48q22 -30 44 0" '+line+'/>','<path d="M-38 0q38 25 76 0" '+line+'/>','<circle cx="0" cy="-5" r="58" '+line+'/>','<path d="M-45 -35l90 70m0-70l-90 70" '+line+'/>','<path d="M-35 -55l70 110m0-110l-70 110" '+line+'/>'];
  let b='';
@@ -187,8 +187,66 @@ function art(type,accent,seed=0){
  case 'house': b='<path d="M-95 -5l95 -85 95 85v100h-190z" '+line+'/><rect x="-25" y="30" width="50" height="65" '+line+'/><rect x="-70" y="0" width="35" height="35" '+line+'/><rect x="35" y="0" width="35" height="35" '+line+'/>';
  break;
  }
- const extras=['<path d="M-55 -105q55 -45 110 0" '+line+'/>','<circle cx="-78" cy="-78" r="10" '+line+'/><circle cx="78" cy="-78" r="10" '+line+'/>','<path d="M-95 95l25 -20 25 20m40 0 25 -20 25 20" '+line+'/>','<path d="M-35 -115l12 20 23 -20 23 20 12 -20" '+line+'/>','<circle cx="0" cy="0" r="100" fill="none" stroke="'+ink+'" stroke-width="4" stroke-dasharray="5 13"/>'];
- return '<g transform="translate(120 132) rotate('+((seed%5)-2)*3+') scale('+(0.88+(seed%3)*0.04)+')">'+b+extras[seed%extras.length]+'</g>';
+ const scenes=[
+ '<path d="M-205 105q35-24 70 0t70 0 70 0 70 0" '+line+'/><path d="M-175 -115q25-22 50 0m95-25q25-22 50 0" '+line+'/><circle cx="160" cy="-115" r="22" '+line+'/><path d="M160 -150v-12m-35 47h-12m94 0h-12m-35-47v-12" '+line+'/>',
+ '<circle cx="-155" cy="-85" r="13" '+line+'/><circle cx="160" cy="-65" r="20" '+line+'/><circle cx="-165" cy="15" r="8" '+line+'/><circle cx="165" cy="45" r="11" '+line+'/><path d="M-195 110q30-25 60 0m270 0q30-25 60 0" '+line+'/>',
+ '<path d="M-205 112h410M-180 130h360" '+line+'/><path d="M-170 -110l12-18 12 18m135-15 12-18 12 18m120 15 12-18 12 18" '+line+'/>',
+ '<path d="M-190 105q25-35 50 0t50 0 50 0 50 0 50 0 50 0" '+line+'/><path d="M-165 -105q18-18 36 0m105-18q18-18 36 0" '+line+'/><circle cx="165" cy="-95" r="17" '+line+'/>',
+ '<path d="M-190 112h380" '+line+'/><path d="M-160 -110l8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2z" '+line+'/><path d="M145 -105l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" '+line+'/>'
+ ];
+ const detail=({
+ dog:'<path d="M-48 -48q15 18 30 0m32 0q15 18 30 0M-45 70q45 25 90 0" '+line+'/><circle cx="-48" cy="35" r="7" '+line+'/><circle cx="48" cy="35" r="7" '+line+'/>',
+ cat:'<path d="M-52 -48l18 15m86-15L34 -33M-48 55l-32 10m32 0-32 10m128-20 32 10m-32 0 32 10" '+line+'/>',
+ rabbit:'<path d="M-38 -105q10 30 8 55m38-55q-10 30-8 55M-42 62q42 22 84 0" '+line+'/>',
+ bear:'<path d="M-45 -68q15 20 30 0m30 0q15 20 30 0M-45 65q45 28 90 0" '+line+'/>',
+ lion:'<path d="M-35 -35q15 15 30 0m10 0q15 15 30 0M-30 45q30 25 60 0" '+line+'/>',
+ elephant:'<path d="M-48 -28q20 15 35 0m25 0q20 15 35 0M-12 48q12 10 24 0" '+line+'/>',
+ giraffe:'<path d="M-55 -55l18 12m35-30 18 12m35-5 18 12M-48 20l18 12m50-12 18 12" '+line+'/>',
+ turtle:'<path d="M-42 -25l25 -18 25 18-25 22zM18 18l25-18 20 22-25 20zM-35 25l20 18 20-18" '+line+'/>',
+ fox:'<path d="M-42 -45l15 12m54-12L12 -33M-30 55q30 20 60 0" '+line+'/>',
+ monkey:'<path d="M-40 25q40 35 80 0M-20 -48q20 12 40 0" '+line+'/>',
+ fish:'<path d="M-48 -25q20 25 0 50m35-58q20 33 0 66m45-55q20 22 0 44" '+line+'/>',
+ whale:'<path d="M-55 15q25 25 50 0m35-45q20 15 40 0" '+line+'/><path d="M-20 -90q-20-35 0-48m18 48q0-35 25-45" '+line+'/>',
+ octopus:'<path d="M-35 55q-10 12-20 0m45 5q-5 15-15 10m45-15q10 12 20 0" '+line+'/>',
+ dolphin:'<path d="M-40 5q30 22 60 0m-25-45q20 10 35 0" '+line+'/>',
+ crab:'<path d="M-48 25q20 20 40 0m16 0q20 20 40 0" '+line+'/>',
+ seahorse:'<path d="M-35 -5q25 18 45 0m-45 35q20 15 38 0m-18-80q-12 18-2 30" '+line+'/>',
+ shark:'<path d="M-35 20l10 18 10-18 10 18 10-18 10 18 10-18" '+line+'/>',
+ jellyfish:'<path d="M-42 -40q12 12 24 0m36 0q12 12 24 0" '+line+'/>',
+ penguin:'<path d="M-32 45q32 20 64 0m-28-105q-12 12-24 0" '+line+'/>',
+ starfish:'<circle cx="-35" cy="28" r="5" '+line+'/><circle cx="35" cy="28" r="5" '+line+'/><circle cy="-48" r="5" '+line+'/>',
+ car:'<path d="M-75 12h35m80 0h35M-28 -50l-12 22m68-22 12 22" '+line+'/>',
+ bus:'<path d="M-78 18h156M-78 -10h156" '+line+'/>',
+ truck:'<path d="M-82 -25h70m50 25h30" '+line+'/>',
+ train:'<path d="M-65 20h130m-130 15h130" '+line+'/>',
+ plane:'<path d="M-40 -5h80m-15-20 15 20-15 20" '+line+'/>',
+ rocket:'<path d="M-28 -55q28 15 56 0M-30 30l-18 28m78-28 18 28" '+line+'/>',
+ boat:'<path d="M-65 48q65 25 130 0M-45 65q45 18 90 0" '+line+'/>',
+ tractor:'<path d="M-20 -45v-25h35v25m-75 35h35" '+line+'/>',
+ bike:'<path d="M-60 35l35-65h35l55 65M-25-30h-30" '+line+'/>',
+ helicopter:'<path d="M-55 -20h90m-45-30v-18m-85 0h170" '+line+'/>',
+ tree:'<path d="M-25 -35q25 18 50 0M-40 5q40 22 80 0" '+line+'/>',
+ flower:'<circle cy="0" r="13" '+line+'/><path d="M0 25v70m0-35q-35-25-48 0m48 15q35-25 48 0" '+line+'/>',
+ mushroom:'<path d="M-45 -25q15 15 30 0m30 0q15 15 30 0M-20 25h40" '+line+'/>',
+ apple:'<path d="M-35 0q15 20 30 0m25 0q15 20 30 0M-15 48q15 12 30 0" '+line+'/>',
+ butterfly:'<path d="M-75 -20q25 20 45 0m60 0q20 20 45 0M-75 35q25-20 45 0m60 0q20-20 45 0" '+line+'/>',
+ bee:'<path d="M-55 -5q15 18 30 0m50 0q15 18 30 0" '+line+'/>',
+ snail:'<path d="M-75 45q75 22 150 0M-15 -25q20 20 40 0" '+line+'/>',
+ sun:'<path d="M-28 28q28 22 56 0" '+line+'/>',
+ cloud:'<path d="M-50 20q50 20 100 0" '+line+'/>',
+ rainbow:'<path d="M-90 70q90-35 180 0" '+line+'/>',
+ castle:'<path d="M-75 -20v-30h25v30m75 0v-30h25v30M-25 20h50" '+line+'/>',
+ dragon:'<path d="M-40 -45l-15-35 35 15m35 20 15-35-35 15M-30 35q30 22 60 0" '+line+'/>',
+ robot:'<path d="M-40 0h80m-55 25h30M-35 -48l-10-12m80 12 10-12" '+line+'/>',
+ unicorn:'<path d="M-35 10q35 25 70 0m-25-48q20-20 38-8" '+line+'/>',
+ crown:'<circle cx="-55" cy="-15" r="7" '+line+'/><circle cy="-65" r="7" '+line+'/><circle cx="55" cy="-15" r="7" '+line+'/>',
+ kite:'<path d="M-35 -45l35 45 35-45m-35 45l-35 45m35-45 35 45" '+line+'/>',
+ icecream:'<path d="M-45 -35q20 18 40 0m20 0q20 18 40 0M-30 15l30 55 30-55" '+line+'/>',
+ gift:'<path d="M-55 10h110m-55-45q-35-35-45-10m45 10q35-35 45-10" '+line+'/>',
+ house:'<path d="M-75 -5h35v35h-35zm80 0h35v35H5zM-20 95V55h40v40" '+line+'/>'
+ })[type]||'';
+ const scene=scenes[seed%scenes.length];
+ return '<g transform="translate(120 132) rotate('+((seed%5)-2)*1.2+') scale('+(0.88+(seed%3)*0.04)+')">'+scene+'<g>'+b+'</g><g>'+detail+'</g></g>';
 }
 function sheet(a){return '<svg width="100%" height="100%" viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="850" fill="#fff"/><g transform="translate(300 425) scale(1.75) translate(-120 -132)">'+art(a.type,a.accent,a.id)+'</g></svg>';}
 
