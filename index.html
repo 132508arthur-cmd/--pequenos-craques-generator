@@ -247,7 +247,15 @@ function art(type,accent,seed=0){
  house:'<path d="M-75 -5h35v35h-35zm80 0h35v35H5zM-20 95V55h40v40" '+line+'/>'
  })[type]||'';
  const scene=scenes[seed%scenes.length];
- return '<g transform="translate(120 132) rotate('+((seed%5)-2)*1.2+') scale('+(0.88+(seed%3)*0.04)+')">'+scene+'<g>'+b+'</g><g>'+detail+'</g></g>';
+ const extras=[
+  '<path d="M-48 -105q48 -48 96 0l-8 18h-80zM-62 -88h124" '+line+'/>',
+  '<path d="M-30 82l30 18 30 -18 -30 -18zM0 64v36" '+line+'/>',
+  '<path d="M-132 -70l9 20 22 3 -16 15 4 22 -19 -11 -19 11 4 -22 -16 -15 22 -3zM132 65l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" '+line+'/>',
+  '<path d="M-72 68q72 25 144 0l-12 28q-60 25 -120 0z" '+line+'/><path d="M-42 82l12 10m30-7 12 10m30-13 12 10" '+line+'/>',
+  '<path d="M-55 -100q-25 -25 -42 0 17 25 42 0zm110 0q25 -25 42 0 -17 25 -42 0z" '+line+'/><circle cy="-100" r="10" '+line+'/>'
+ ];
+ const extra=extras[seed%5];
+ return '<g transform="translate(120 132) rotate('+((seed%5)-2)*1.2+') scale('+(0.88+(seed%3)*0.04)+')">'+scene+'<g>'+b+'</g><g>'+detail+'</g><g>'+extra+'</g></g>';
 }
 function sheet(a){return '<svg width="100%" height="100%" viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="850" fill="#fff"/><g transform="translate(300 425) scale(1.75) translate(-120 -132)">'+art(a.type,a.accent,a.id)+'</g></svg>';}
 
